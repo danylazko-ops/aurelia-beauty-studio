@@ -5,11 +5,9 @@ import { ButtonLink } from '../ui/Button'
 import { CloseIcon, SocialIcon } from '../ui/Icons'
 import { Logo } from '../ui/Logo'
 
-const sectionIds = navigation.map((item) => item.href.slice(1))
-
 export function Header() {
   const scrolled = useScrolledPast(40)
-  const active = useActiveSection(sectionIds)
+  const active = useActiveSection()
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -60,7 +58,7 @@ export function Header() {
     <>
       <header
         className={`sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-          scrolled ? 'bg-ivory/90 shadow-[0_1px_0_rgba(42,30,24,0.08)] backdrop-blur-md' : 'bg-ivory'
+          scrolled ? 'bg-ivory/95 shadow-[0_1px_0_rgba(42,30,24,0.08)] backdrop-blur-md' : 'bg-ivory'
         }`}
       >
         <div
@@ -157,7 +155,9 @@ export function Header() {
                   className="flex items-baseline justify-between py-4 font-serif text-[2.4rem] leading-none font-light transition-colors hover:text-champagne-light"
                 >
                   {item.label}
-                  <span className="font-sans text-[0.65rem] tracking-[0.3em] text-ivory/40">0{i + 1}</span>
+                  <span className="font-sans text-[0.68rem] tracking-[0.3em] text-ivory/60" aria-hidden="true">
+                    0{i + 1}
+                  </span>
                 </a>
               </li>
             ))}

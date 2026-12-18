@@ -37,16 +37,16 @@ function Field({ id, label, required, error, hint, className = '', children }: F
       <label htmlFor={id} className="field-label">
         {label}
         {required ? (
-          <span className="ml-1 text-rose" aria-hidden="true">
+          <span className="ml-1 text-rose-deep" aria-hidden="true">
             *
           </span>
         ) : (
-          <span className="ml-2 tracking-[0.1em] normal-case text-taupe/60">(optional)</span>
+          <span className="ml-2 tracking-[0.1em] normal-case text-taupe">(optional)</span>
         )}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-2 text-xs text-taupe/80">
+        <p id={`${id}-hint`} className="mt-2 text-xs text-taupe">
           {hint}
         </p>
       )}
@@ -145,7 +145,7 @@ export function Booking() {
 
   return (
     <section id="booking" aria-labelledby="booking-title" className="bg-ivory py-24 md:py-32 lg:py-40">
-      <div className="mx-auto grid max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
         {/* Intro column */}
         <div className="lg:col-span-5">
           <Reveal>
@@ -161,7 +161,9 @@ export function Booking() {
               <Picture image={booking.image} sizes="38vw" />
             </div>
             <div className="absolute right-0 -bottom-8 left-10 bg-porcelain p-8 shadow-[0_30px_60px_-30px_rgba(42,30,24,0.35)]">
-              <p className="text-[0.62rem] font-medium tracking-[0.3em] text-champagne uppercase">What to expect</p>
+              <p className="text-[0.68rem] font-medium tracking-[0.3em] text-champagne-deep uppercase">
+                What to expect
+              </p>
               <ul className="mt-5 space-y-3">
                 {booking.expectations.map((x) => (
                   <li key={x} className="flex items-start gap-3 text-sm text-cocoa">
@@ -187,7 +189,7 @@ export function Booking() {
         <Reveal delay={80} className="lg:col-span-7">
           <div className="border border-linen/80 bg-porcelain p-6 sm:p-10 xl:p-14">
             <p className="flex items-start gap-3 border-l-2 border-champagne bg-blush-soft/60 px-4 py-3 text-[0.82rem] leading-relaxed text-cocoa">
-              <AlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-rose" />
+              <AlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-rose-deep" />
               <span>
                 <strong className="font-medium">Demo booking form.</strong> {booking.demoNotice}
               </span>
@@ -198,17 +200,20 @@ export function Booking() {
                 <span className="grid h-16 w-16 place-items-center rounded-full border border-champagne text-champagne">
                   <CheckIcon className="h-6 w-6" />
                 </span>
-                <h3 ref={confirmRef} tabIndex={-1} className="display-md mt-8 focus:outline-none">
+                <p className="mt-8 inline-block border border-champagne px-3 py-1.5 text-[0.68rem] font-medium tracking-[0.24em] text-champagne-deep uppercase">
+                  Demo confirmation · no appointment booked
+                </p>
+                <h3 ref={confirmRef} tabIndex={-1} className="display-md mt-6 focus:outline-none">
                   Thank you, {confirmation.values.name.trim().split(' ')[0]}.
                 </h3>
                 <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-taupe">
-                  Your appointment request has been received. In a live website, our team would now confirm your booking
-                  by email or phone.
+                  This is a preview of the confirmation a guest would see. Because this is a demo website, your request
+                  has not been sent to anyone and no appointment has been created.
                 </p>
 
                 <dl className="mt-10 divide-y divide-linen/80 border-y border-linen/80">
                   {[
-                    ['Reference', confirmation.reference],
+                    ['Sample reference', confirmation.reference],
                     [
                       'Treatment',
                       `${findService(confirmation.values.service)?.name ?? ''} · ${findService(confirmation.values.service)?.price ?? ''}`,
@@ -221,14 +226,15 @@ export function Booking() {
                       : []),
                   ].map(([k, v]) => (
                     <div key={k} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
-                      <dt className="text-[0.65rem] tracking-[0.24em] text-taupe uppercase">{k}</dt>
+                      <dt className="text-[0.68rem] tracking-[0.24em] text-taupe uppercase">{k}</dt>
                       <dd className="font-serif text-xl text-espresso">{v}</dd>
                     </div>
                   ))}
                 </dl>
 
                 <p className="mt-6 text-xs text-taupe">
-                  Demonstration only: this request was not sent or stored, and no appointment has been created.
+                  Demonstration only: nothing was sent or stored. To book a real appointment, contact the studio
+                  directly once live details are in place.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4">
                   <Button onClick={reset} arrow>
@@ -244,7 +250,7 @@ export function Booking() {
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate aria-describedby="booking-required-note" className="pt-10">
-                <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-9 sm:grid-cols-2">
                   <Field
                     id="booking-name"
                     label="Full name"
@@ -422,7 +428,7 @@ export function Booking() {
                       <span className="relative mt-0.5 grid h-5 w-5 shrink-0 place-items-center">
                         <input
                           type="checkbox"
-                          className="peer absolute inset-0 h-5 w-5 cursor-pointer appearance-none border border-linen bg-transparent transition-colors checked:border-espresso checked:bg-espresso aria-[invalid=true]:border-rose"
+                          className="peer absolute inset-0 h-5 w-5 cursor-pointer appearance-none border border-linen bg-transparent transition-colors checked:border-espresso checked:bg-espresso aria-[invalid=true]:border-rose-deep"
                           checked={values.consent}
                           onChange={(e) => set('consent', e.target.checked)}
                           required
@@ -432,7 +438,7 @@ export function Booking() {
                       </span>
                       <span className="text-sm leading-relaxed text-cocoa">
                         I’m happy for Aurelia to contact me about this appointment request.
-                        <span className="ml-1 text-rose" aria-hidden="true">
+                        <span className="ml-1 text-rose-deep" aria-hidden="true">
                           *
                         </span>
                       </span>
@@ -447,14 +453,17 @@ export function Booking() {
                 </div>
 
                 <div className="mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p id="booking-required-note" className="text-xs text-taupe">
-                    Fields marked <span className="text-rose">*</span> are required.
+                  <p id="booking-required-note" className="text-xs leading-relaxed text-taupe">
+                    Fields marked <span className="text-rose-deep">*</span> are required.
+                    <span className="block font-medium text-espresso">
+                      Demo only: submitting will not book an appointment.
+                    </span>
                   </p>
                   <Button type="submit" arrow disabled={submitting} className="w-full sm:w-auto">
-                    {submitting ? 'Sending request…' : 'Request appointment'}
+                    {submitting ? 'Checking details…' : 'Request appointment'}
                   </Button>
                 </div>
-                <p role="status" aria-live="polite" className="mt-4 text-sm text-rose empty:hidden">
+                <p role="status" aria-live="polite" className="mt-4 text-sm text-rose-deep empty:hidden">
                   {hasErrors ? statusMessage : ''}
                 </p>
               </form>

@@ -30,7 +30,7 @@ function CopyAddress() {
     <button
       type="button"
       onClick={copy}
-      className="link-underline mt-4 text-[0.62rem] font-medium tracking-[0.22em] text-espresso uppercase"
+      className="link-underline mt-4 text-[0.68rem] font-medium tracking-[0.22em] text-espresso uppercase"
     >
       {copied ? (
         <>
@@ -68,7 +68,7 @@ export function Contact() {
       icon: PhoneIcon,
       title: 'Call',
       content: (
-        <a href={contact.phoneHref} className="transition-colors hover:text-rose">
+        <a href={contact.phoneHref} className="transition-colors hover:text-rose-deep">
           {contact.phoneDisplay}
         </a>
       ),
@@ -77,7 +77,7 @@ export function Contact() {
       icon: MailIcon,
       title: 'Email',
       content: (
-        <a href={`mailto:${contact.email}`} className="break-all transition-colors hover:text-rose">
+        <a href={`mailto:${contact.email}`} className="break-all transition-colors hover:text-rose-deep">
           {contact.email}
         </a>
       ),
@@ -119,14 +119,18 @@ export function Contact() {
                   {contact.hours.map((h) => (
                     <div key={h.day} className="flex justify-between gap-4">
                       <dt className="text-taupe">{h.day}</dt>
-                      <dd className={h.time === 'Closed' ? 'text-taupe/70 italic' : 'text-espresso'}>{h.time}</dd>
+                      <dd className={h.time === 'Closed' ? 'text-taupe italic' : 'text-espresso'}>{h.time}</dd>
                     </div>
                   ))}
                 </dl>
               </Reveal>
             </div>
 
-            <Reveal delay={300} className="mt-12">
+            <p className="mt-10 max-w-md border-l-2 border-champagne pl-4 text-sm leading-relaxed text-taupe">
+              <span className="font-medium text-espresso">Demo website.</span> {contact.demoNote}
+            </p>
+
+            <Reveal delay={300} className="mt-10">
               <ButtonLink href="#booking" arrow>
                 Book an appointment
               </ButtonLink>
@@ -137,7 +141,7 @@ export function Contact() {
             <div className="img-zoom relative h-full min-h-[22rem] overflow-hidden bg-sand lg:min-h-[36rem]">
               <Picture image={contactSection.image} sizes="(min-width: 1024px) 46vw, 92vw" />
               <div className="absolute bottom-0 left-0 bg-ivory px-6 py-5">
-                <p className="text-[0.6rem] tracking-[0.28em] text-taupe uppercase">The studio</p>
+                <p className="text-[0.68rem] tracking-[0.28em] text-taupe uppercase">The studio</p>
                 <p className="mt-1 font-serif text-xl text-espresso">{contact.addressLines[0]}</p>
               </div>
             </div>

@@ -9,31 +9,45 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 
 function PriceList({ service }: { service: Service }) {
   const { startBooking } = useBooking()
+  const hasAddOns = service.items.some((item) => item.addOn)
   return (
-    <ul className="divide-y divide-linen/70 border-y border-linen/70">
-      {service.items.map((item) => (
-        <li key={item.id} className="group/item flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
-          <span className="basis-full font-serif text-[1.3rem] leading-snug text-espresso sm:basis-auto">
-            {item.name}
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-linen sm:block"
-          />
-          <span className="text-[0.72rem] tracking-[0.16em] text-taupe uppercase">{item.duration}</span>
-          <span className="font-serif text-[1.3rem] text-espresso">{item.price}</span>
-          <button
-            type="button"
-            onClick={() => startBooking({ service: item.id })}
-            className="ml-auto inline-flex items-center gap-2 text-[0.62rem] font-medium tracking-[0.22em] text-champagne uppercase transition-colors hover:text-espresso sm:ml-2"
-            aria-label={`Book ${item.name}`}
-          >
-            Book
-            <ArrowIcon className="h-2.5 w-3.5 transition-transform group-hover/item:translate-x-0.5" />
-          </button>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="divide-y divide-linen/70 border-y border-linen/70">
+        {service.items.map((item) => (
+          <li key={item.id} className="group/item flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
+            <span className="basis-full font-serif text-[1.3rem] leading-snug text-espresso sm:basis-auto">
+              {item.name}
+            </span>
+            <span
+              aria-hidden="true"
+              className="hidden min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-linen sm:block"
+            />
+            <span className="text-[0.72rem] tracking-[0.16em] text-taupe uppercase">{item.duration}</span>
+            <span className="font-serif text-[1.3rem] text-espresso">{item.price}</span>
+            {item.addOn ? (
+              <span className="ml-auto text-[0.68rem] font-medium tracking-[0.22em] text-taupe uppercase sm:ml-2">
+                Add-on
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => startBooking({ service: item.id })}
+                className="ml-auto inline-flex min-h-6 items-center gap-2 text-[0.68rem] font-medium tracking-[0.22em] text-champagne-deep uppercase transition-colors hover:text-espresso sm:ml-2"
+                aria-label={`Book ${item.name}`}
+              >
+                Book
+                <ArrowIcon className="h-2.5 w-3.5 transition-transform group-hover/item:translate-x-0.5" />
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {hasAddOns && (
+        <p className="mt-4 text-sm text-taupe">
+          Add-ons are enjoyed alongside a main treatment. Simply mention them in the notes when you book.
+        </p>
+      )}
+    </>
   )
 }
 
@@ -93,11 +107,11 @@ export function Services() {
                         onFocus={() => setImageId(service.id)}
                         className="group flex w-full items-center gap-5 py-7 text-left md:gap-8 md:py-8"
                       >
-                        <span className="w-8 shrink-0 font-serif text-lg text-champagne italic">0{i + 1}</span>
+                        <span className="w-8 shrink-0 font-serif text-lg text-champagne-deep italic">0{i + 1}</span>
                         <span className="flex-1">
                           <span
                             className={`block font-serif text-[1.65rem] leading-tight font-light transition-colors duration-300 md:text-[2.35rem] ${
-                              isOpen ? 'text-espresso' : 'text-cocoa/80 group-hover:text-espresso'
+                              isOpen ? 'text-espresso' : 'text-cocoa group-hover:text-espresso'
                             }`}
                           >
                             {service.title}
@@ -105,7 +119,7 @@ export function Services() {
                           <span className="mt-1.5 block text-sm text-taupe">{service.summary}</span>
                         </span>
                         <span className="hidden shrink-0 text-right sm:block">
-                          <span className="block text-[0.6rem] tracking-[0.24em] text-taupe uppercase">From</span>
+                          <span className="block text-[0.68rem] tracking-[0.24em] text-taupe uppercase">From</span>
                           <span className="font-serif text-2xl text-espresso">{service.fromPrice}</span>
                         </span>
                         <span
@@ -163,7 +177,7 @@ export function Services() {
                   </div>
                 ))}
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-espresso/0 p-6">
-                  <p className="bg-ivory/90 px-4 py-2.5 text-[0.62rem] font-medium tracking-[0.26em] text-espresso uppercase backdrop-blur-sm">
+                  <p className="bg-ivory/90 px-4 py-2.5 text-[0.68rem] font-medium tracking-[0.26em] text-espresso uppercase backdrop-blur-sm">
                     {shown.title}
                   </p>
                 </div>

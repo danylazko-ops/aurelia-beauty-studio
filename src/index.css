@@ -12,11 +12,13 @@
   --color-linen: #d9c8b4;
   --color-blush: #d4ada0;
   --color-blush-soft: #f0e0d8;
-  --color-rose: #b88676;
+  --color-rose: #9e6a5c; /* display accents: ≥3:1 for large text */
+  --color-rose-deep: #80523f; /* small rose text (errors, required marks): ≥4.5:1 */
   --color-espresso: #2a1e18;
   --color-cocoa: #46342b;
-  --color-taupe: #77655a;
-  --color-champagne: #b99a6b;
+  --color-taupe: #665549;
+  --color-champagne: #b99a6b; /* lines, icons and text on dark backgrounds only */
+  --color-champagne-deep: #735831; /* champagne-toned text on light backgrounds: ≥4.5:1 */
   --color-champagne-light: #dcc7a3;
 
   --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
@@ -167,10 +169,10 @@
     @apply mb-2 block text-[0.68rem] font-medium tracking-[0.24em] uppercase text-taupe;
   }
   .field-control {
-    @apply w-full appearance-none rounded-none border-0 border-b border-linen bg-transparent px-0 py-3 text-[1rem] text-espresso transition-colors duration-300 placeholder:text-taupe/50 focus:border-espresso focus:outline-none;
+    @apply w-full appearance-none rounded-none border-0 border-b border-linen bg-transparent px-0 py-3 text-[1rem] text-espresso transition-colors duration-300 placeholder:text-taupe/75 focus:border-espresso focus:outline-none;
   }
   .field-control[aria-invalid='true'] {
-    @apply border-rose;
+    @apply border-rose-deep;
   }
   .field-select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%2377655a' stroke-width='1.2' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
@@ -179,7 +181,7 @@
     padding-right: 2rem;
   }
   .field-error {
-    @apply mt-2 flex items-center gap-2 text-[0.8rem] text-rose;
+    @apply mt-2 flex items-center gap-2 text-[0.8rem] text-rose-deep;
   }
 
   /* Scroll reveal */

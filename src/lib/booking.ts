@@ -1,4 +1,4 @@
-import { contact, experts, services, signatureTreatments } from '../content/site'
+import { contact, experts, offers, services, signatureTreatments } from '../content/site'
 
 export type BookingValues = {
   name: string
@@ -57,12 +57,15 @@ export const serviceGroups: { label: string; options: ServiceOption[] }[] = [
   },
   ...services.map((s) => ({
     label: s.title,
-    options: s.items.map((i) => ({
-      id: i.id,
-      name: i.name,
-      price: i.price,
-      label: `${i.name} · ${i.duration} · ${i.price}`,
-    })),
+    // Add-ons are not bookable on their own: guests mention them in the notes field
+    options: s.items
+      .filter((i) => !i.addOn)
+      .map((i) => ({
+        id: i.id,
+        name: i.name,
+        price: i.price,
+        label: `${i.name} · ${i.duration} · ${i.price}`,
+      })),
   })),
   {
     label: 'Not sure yet?',
@@ -164,6 +167,9 @@ export function validateBooking(v: BookingValues): BookingErrors {
   else if (v.date && !getTimeSlots(v.date).includes(v.time)) e.time = 'This time is unavailable on the selected date.'
 
   if (v.notes.length > 500) e.notes = 'Please keep notes under 500 characters.'
+  const code = v.promoCode.trim().toUpperCase()
+  if (code && !offers.some((o) => o.code === code))
+    e.promoCode = 'We don’t recognise this code. Please check it, or leave the field blank.'
 
   if (!v.consent) e.consent = 'Please confirm you are happy for us to contact you about this request.'
 

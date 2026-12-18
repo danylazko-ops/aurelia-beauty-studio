@@ -40,6 +40,8 @@ export const contact = {
   phoneDisplay: '+44 20 7946 0321',
   phoneHref: 'tel:+442079460321',
   email: 'hello@aurelia-studio.example',
+  /** Shown beside the contact details wherever they appear. Remove once real details are added. */
+  demoNote: 'Sample details for demonstration only. This studio, its address, phone number and email are fictional.',
   hours: [
     { day: 'Monday', time: 'Closed' },
     { day: 'Tuesday – Friday', time: '9:00 – 20:00' },
@@ -72,10 +74,6 @@ export const hero = {
   body: 'A quietly luxurious studio for hair, skin, nails and makeup, where every treatment begins with listening and ends with you feeling entirely yourself.',
   primaryCta: { label: 'Book an appointment', href: '#booking' },
   secondaryCta: { label: 'Explore services', href: '#services' },
-  meta: [
-    { value: 'Est. 2014', label: 'Independent studio' },
-    { value: '40+', label: 'Tailored treatments' },
-  ],
   image: images.heroMain,
   detailImage: images.heroDetail,
 }
@@ -103,34 +101,45 @@ export const intro = {
       text: 'Generous appointment windows so every detail receives the attention it deserves.',
     },
   ],
-  stats: [
-    { value: '12', suffix: 'yrs', label: 'Of studio craft' },
-    { value: '6', suffix: '', label: 'Senior specialists' },
-    { value: '40', suffix: '+', label: 'Bespoke treatments' },
-  ],
   image: images.intro,
 }
 
 /* ───────────── Services & sample prices ───────────── */
-export type ServiceItem = { id: string; name: string; duration: string; price: string }
-export type Service = {
+export type ServiceItem = {
+  id: string
+  name: string
+  duration: string
+  price: string
+  /** Add-ons are only taken alongside a main treatment: they are not bookable on their own
+   *  and are ignored when working out the category's "from" price. */
+  addOn?: boolean
+}
+type ServiceData = {
   id: string
   title: string
   summary: string
   description: string
-  fromPrice: string
   image: SiteImage
   items: ServiceItem[]
 }
+/** `fromPrice` is derived from the lowest main-treatment price, so it can never drift from the menu. */
+export type Service = ServiceData & { fromPrice: string }
 
-export const services: Service[] = [
+/** Numeric value of a display price such as '£85' or 'from £380' */
+export const priceValue = (price: string) => Number(price.replace(/[^\d.]/g, ''))
+
+const withFromPrice = (service: ServiceData): Service => {
+  const mainPrices = service.items.filter((item) => !item.addOn).map((item) => priceValue(item.price))
+  return { ...service, fromPrice: `£${Math.min(...mainPrices)}` }
+}
+
+const serviceData: ServiceData[] = [
   {
     id: 'hair',
     title: 'Hair Styling & Colour',
     summary: 'Precision cuts, lived-in colour and glossy finishes.',
     description:
       'From soft, sun-kissed balayage to a sharp, modern cut, our stylists tailor every service to your hair texture, face shape and daily routine.',
-    fromPrice: '£55',
     image: images.serviceHair,
     items: [
       { id: 'hair-cut', name: 'Signature Cut & Finish', duration: '60 min', price: '£85' },
@@ -145,13 +154,12 @@ export const services: Service[] = [
     summary: 'Results-driven facials for calm, luminous skin.',
     description:
       'Advanced skin analysis, expert massage and targeted actives combine to restore radiance, hydration and balance, with visible results from the very first visit.',
-    fromPrice: '£40',
     image: images.serviceFacial,
     items: [
       { id: 'facial-hydrating', name: 'Hydrating Renewal Facial', duration: '60 min', price: '£110' },
       { id: 'facial-radiance', name: 'Aurelia Radiance Facial', duration: '75 min', price: '£135' },
       { id: 'facial-sculpt', name: 'Sculpt & Lift Facial', duration: '90 min', price: '£160' },
-      { id: 'facial-led', name: 'LED Glow Add-On', duration: '20 min', price: '£40' },
+      { id: 'facial-led', name: 'LED Glow Add-On', duration: '20 min', price: '£40', addOn: true },
     ],
   },
   {
@@ -160,13 +168,12 @@ export const services: Service[] = [
     summary: 'Immaculate, long-lasting hand and foot care.',
     description:
       'Meticulous cuticle work, nourishing rituals and a curated palette of polishes and gels, finished with a precision that lasts for weeks.',
-    fromPrice: '£35',
     image: images.serviceNails,
     items: [
       { id: 'nails-classic', name: 'Classic Manicure', duration: '40 min', price: '£35' },
       { id: 'nails-gel', name: 'Luxe Gel Manicure', duration: '60 min', price: '£55' },
       { id: 'nails-pedicure', name: 'Spa Pedicure Ritual', duration: '75 min', price: '£65' },
-      { id: 'nails-art', name: 'Nail Art Detailing', duration: '15–30 min', price: 'from £15' },
+      { id: 'nails-art', name: 'Nail Art Add-On', duration: '15–30 min', price: 'from £15', addOn: true },
     ],
   },
   {
@@ -175,7 +182,6 @@ export const services: Service[] = [
     summary: 'Defined brows and lifted lashes that frame your face.',
     description:
       'Brows mapped to your natural bone structure and lashes lifted for effortless definition. Subtle, polished and entirely you.',
-    fromPrice: '£35',
     image: images.serviceBrows,
     items: [
       { id: 'brows-sculpt', name: 'Brow Sculpt & Shape', duration: '30 min', price: '£35' },
@@ -190,16 +196,17 @@ export const services: Service[] = [
     summary: 'Camera-ready artistry for the days that matter.',
     description:
       'Luminous, long-wearing makeup for celebrations, events and weddings, designed around your features, outfit and the light you will be seen in.',
-    fromPrice: '£75',
     image: images.serviceMakeup,
     items: [
       { id: 'makeup-lesson', name: 'Personal Makeup Lesson', duration: '60 min', price: '£75' },
       { id: 'makeup-event', name: 'Event Makeup', duration: '60 min', price: '£95' },
-      { id: 'makeup-bridal-trial', name: 'Bridal Trial', duration: '90 min', price: '£150' },
-      { id: 'makeup-wedding', name: 'Wedding Day Package', duration: 'Half day', price: 'from £380' },
+      { id: 'makeup-bridal-trial', name: 'Bridal Makeup Trial', duration: '90 min', price: '£150' },
+      { id: 'makeup-wedding', name: 'Wedding Day Makeup', duration: 'Half day', price: 'from £380' },
     ],
   },
 ]
+
+export const services: Service[] = serviceData.map(withFromPrice)
 
 /* ───────────── Signature treatments ───────────── */
 export type SignatureTreatment = {
@@ -244,7 +251,7 @@ export const signatureTreatments: SignatureTreatment[] = [
       'A complete, calm journey to your wedding morning: a design consultation, a full hair and makeup trial, and our lead artists with you on the day.',
     includes: ['Design consultation', 'Hair & makeup trial', 'Wedding-day artistry', 'Touch-up kit'],
     duration: 'Tailored',
-    price: 'from £520',
+    price: 'from £650',
     image: images.signatureBridal,
   },
 ]
@@ -276,10 +283,10 @@ export const experts: Expert[] = [
     id: 'sofia',
     name: 'Sofia Marchetti',
     firstName: 'Sofia',
-    role: 'Lead Aesthetician',
+    role: 'Lead Aesthetician & Nail Specialist',
     experience: '11 years',
-    specialties: ['Advanced facials', 'Skin health', 'LED therapy'],
-    bio: 'Sofia combines clinical skin knowledge with intuitive massage for calm, radiant, healthy skin.',
+    specialties: ['Advanced facials', 'LED therapy', 'Gel manicures'],
+    bio: 'Sofia combines clinical skin knowledge with intuitive massage for calm, radiant skin, and brings the same precision to every manicure.',
     image: images.expertTwo,
   },
   {
@@ -363,10 +370,11 @@ export const offers: Offer[] = [
   {
     id: 'bridal',
     tag: 'Weddings',
-    title: 'Complimentary bridal trial',
-    description: 'Book The Bridal Edit for your wedding day and your hair & makeup trial is on us.',
-    detail: 'Trial',
-    terms: 'With a confirmed wedding-day booking for the bride.',
+    title: 'A pre-wedding facial, on us',
+    description:
+      'Book The Bridal Edit and enjoy a complimentary Hydrating Renewal Facial in the weeks before your wedding, so your skin is calm and glowing on the day.',
+    detail: 'Gift',
+    terms: 'With a confirmed Bridal Edit booking. Facial to be enjoyed within eight weeks of the wedding.',
     code: 'BRIDALEDIT',
     serviceId: 'signature-bridal-edit',
   },
@@ -374,7 +382,8 @@ export const offers: Offer[] = [
     id: 'circle',
     tag: 'Membership',
     title: 'The Aurelia Circle',
-    description: 'One facial and one blow-dry every month, plus 10% off all additional treatments.',
+    description:
+      'One Aurelia Radiance Facial and one Blow-Dry & Styling every month (£190 at menu prices), plus 10% off all additional treatments.',
     detail: '£150/mo',
     terms: 'Minimum three-month membership. Sample pricing for demonstration.',
     code: 'CIRCLE',
@@ -442,3 +451,25 @@ export const contactSection = {
 
 export const testimonialImage = images.testimonial
 export const offerImage = images.offer
+
+/* ───────────── Studio facts ─────────────
+   Derived from the data above so the headline numbers always match what the site shows:
+   the team count follows `experts`, the treatment count follows the menu. */
+const yearsOpen = new Date().getFullYear() - Number(brand.established)
+const treatmentCount =
+  signatureTreatments.length + services.reduce((n, s) => n + s.items.filter((item) => !item.addOn).length, 0)
+
+export const heroMeta = [
+  { value: `Est. ${brand.established}`, label: 'Independent studio' },
+  { value: String(treatmentCount), label: 'Tailored treatments' },
+]
+
+export const introStats = [
+  { value: String(yearsOpen), suffix: 'yrs', label: 'Of studio craft' },
+  {
+    value: String(experts.length),
+    suffix: '',
+    label: experts.length === 1 ? 'Senior specialist' : 'Senior specialists',
+  },
+  { value: String(treatmentCount), suffix: '', label: 'Signature & menu treatments' },
+]

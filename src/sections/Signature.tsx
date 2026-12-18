@@ -44,7 +44,7 @@ export function Signature() {
                   <div className="img-zoom relative aspect-[4/5] overflow-hidden bg-cocoa sm:aspect-[5/5] lg:aspect-[4/5] lg:max-h-[42rem]">
                     <Picture image={t.image} sizes="(min-width: 1024px) 46vw, 92vw" />
                   </div>
-                  <span className="absolute top-5 left-5 bg-ivory px-4 py-2 text-[0.6rem] font-medium tracking-[0.26em] text-espresso uppercase">
+                  <span className="absolute top-5 left-5 bg-ivory px-4 py-2 text-[0.68rem] font-medium tracking-[0.26em] text-espresso uppercase">
                     {t.label}
                   </span>
                 </Reveal>

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { hero } from '../content/site'
+import { hero, heroMeta } from '../content/site'
 import { ButtonLink } from '../components/ui/Button'
 import { ArrowIcon } from '../components/ui/Icons'
 import { Picture } from '../components/ui/Picture'
@@ -12,7 +12,7 @@ function BookingBadge() {
     <a
       href="#booking"
       className="group absolute top-[14%] -left-14 z-20 hidden h-28 w-28 place-items-center rounded-full bg-ivory text-espresso shadow-[0_10px_40px_-12px_rgba(42,30,24,0.35)] transition-transform duration-700 ease-[var(--ease-luxe)] hover:scale-105 lg:grid xl:h-32 xl:w-32"
-      aria-label="Book your moment"
+      aria-label="Book your moment · Aurelia studio"
     >
       <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
         <defs>
@@ -72,11 +72,11 @@ export function Hero() {
           </div>
 
           <dl className="hero-enter mt-14 flex gap-10 border-t border-linen/70 pt-6" style={enter(1000)}>
-            {hero.meta.map((m) => (
+            {heroMeta.map((m) => (
               <div key={m.label}>
                 <dt className="sr-only">{m.label}</dt>
                 <dd>
-                  <span className="block font-serif text-3xl font-light text-espresso">{m.value}</span>
+                  <span className="block font-serif text-3xl font-light text-espresso lining-nums">{m.value}</span>
                   <span className="mt-1 block text-[0.65rem] tracking-[0.24em] text-taupe uppercase">{m.label}</span>
                 </dd>
               </div>

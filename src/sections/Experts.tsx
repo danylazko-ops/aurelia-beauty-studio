@@ -39,7 +39,7 @@ export function Experts() {
                 <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-sand">
                   <Picture image={expert.image} sizes="(min-width: 768px) 30vw, 92vw" />
                   <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-espresso/85 px-5 py-4 opacity-0 backdrop-blur-sm transition-all duration-500 ease-[var(--ease-luxe)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <p className="text-[0.6rem] tracking-[0.26em] text-champagne-light uppercase">Specialises in</p>
+                    <p className="text-[0.68rem] tracking-[0.26em] text-champagne-light uppercase">Specialises in</p>
                     <p className="mt-1 font-serif text-lg text-ivory">{expert.specialties.join(' · ')}</p>
                   </div>
                 </div>
@@ -47,7 +47,7 @@ export function Experts() {
                   <h3 id={`${expert.id}-name`} className="text-[2rem] leading-none font-light">
                     {expert.name}
                   </h3>
-                  <span className="shrink-0 font-serif text-base text-champagne italic">{expert.experience}</span>
+                  <span className="shrink-0 font-serif text-base text-champagne-deep italic">{expert.experience}</span>
                 </div>
                 <p className="mt-3 text-[0.65rem] font-medium tracking-[0.24em] text-taupe uppercase">{expert.role}</p>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-taupe">{expert.bio}</p>

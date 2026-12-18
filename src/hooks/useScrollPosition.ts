@@ -12,15 +12,15 @@ export function useScrolledPast(offset = 24) {
   return scrolled
 }
 
-/** Tracks which section id is currently in the middle of the viewport. */
-export function useActiveSection(ids: string[]) {
+/**
+ * Tracks which page section (any `section[id]`) is in the middle of the viewport.
+ * Every section is observed, not just the ones in the navigation, so the active
+ * nav link clears when the visitor scrolls into a section that has no nav entry.
+ */
+export function useActiveSection() {
   const [active, setActive] = useState<string | null>(null)
-  const key = ids.join('|')
   useEffect(() => {
-    const els = key
-      .split('|')
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el))
+    const els = Array.from(document.querySelectorAll<HTMLElement>('section[id]'))
     if (!els.length || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,6 +32,6 @@ export function useActiveSection(ids: string[]) {
     )
     els.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [key])
+  }, [])
   return active
 }

@@ -52,7 +52,7 @@ export function Offers() {
                 <Picture image={offerImage} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 46vw, 92vw" />
               </div>
               <div className="flex flex-col p-8 md:p-10">
-                <p className="text-[0.62rem] font-medium tracking-[0.3em] text-champagne-light uppercase">
+                <p className="text-[0.68rem] font-medium tracking-[0.3em] text-champagne-light uppercase">
                   {featured.tag}
                 </p>
                 <p aria-hidden="true" className="mt-6 font-serif text-[5.5rem] leading-none font-light text-ivory">
@@ -70,7 +70,7 @@ export function Offers() {
                   <Button variant="champagne" arrow onClick={() => claim(featured)} className="w-full sm:w-auto">
                     Claim offer
                   </Button>
-                  <p className="mt-4 text-xs leading-relaxed text-ivory/45">{featured.terms}</p>
+                  <p className="mt-4 text-xs leading-relaxed text-ivory/65">{featured.terms}</p>
                 </div>
               </div>
             </article>
@@ -86,7 +86,9 @@ export function Offers() {
                 >
                   <div className="flex items-start justify-between gap-6">
                     <div>
-                      <p className="text-[0.62rem] font-medium tracking-[0.3em] text-champagne uppercase">{o.tag}</p>
+                      <p className="text-[0.68rem] font-medium tracking-[0.3em] text-champagne-deep uppercase">
+                        {o.tag}
+                      </p>
                       <h3 id={`offer-${o.id}`} className="mt-3 text-[1.85rem] leading-tight font-light">
                         {o.title}
                       </h3>
@@ -107,7 +109,7 @@ export function Offers() {
                       <ArrowIcon className="h-2.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="mt-4 text-xs text-taupe/80">{o.terms}</p>
+                  <p className="mt-4 text-xs text-taupe">{o.terms}</p>
                 </article>
               </Reveal>
             ))}

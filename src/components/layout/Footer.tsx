@@ -26,7 +26,7 @@ function Newsletter() {
         <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-champagne" />
         <p className="text-sm leading-relaxed">
           Thank you. You’re on the list for seasonal rituals and studio news.
-          <span className="mt-1 block text-xs text-ivory/50">Demo only: no email address was stored or sent.</span>
+          <span className="mt-1 block text-xs text-ivory/65">Demo only: no email address was stored or sent.</span>
         </p>
       </div>
     )
@@ -54,7 +54,7 @@ function Newsletter() {
           placeholder="Your email address"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="w-full bg-transparent py-3 text-ivory placeholder:text-ivory/40 focus:outline-none"
+          className="w-full bg-transparent py-3 text-ivory placeholder:text-ivory/60 focus:outline-none"
         />
         <button
           type="submit"
@@ -69,7 +69,7 @@ function Newsletter() {
           {error}
         </p>
       )}
-      <p id={`${id}-note`} className="mt-3 text-xs text-ivory/45">
+      <p id={`${id}-note`} className="mt-3 text-xs text-ivory/65">
         Seasonal offers and studio news, no more than once a month. Unsubscribe anytime.
       </p>
     </form>
@@ -128,6 +128,7 @@ export function Footer() {
                 </a>
               </p>
             </address>
+            <p className="mt-4 text-xs leading-relaxed text-ivory/60">{contact.demoNote}</p>
           </div>
 
           <div className="lg:col-span-2">
@@ -135,7 +136,7 @@ export function Footer() {
             <dl className="mt-6 space-y-3 text-sm">
               {contact.hours.map((h) => (
                 <div key={h.day}>
-                  <dt className="text-ivory/50">{h.day}</dt>
+                  <dt className="text-ivory/60">{h.day}</dt>
                   <dd className="text-ivory/80">{h.time}</dd>
                 </div>
               ))}
@@ -151,7 +152,7 @@ export function Footer() {
           AURELIA
         </p>
 
-        <div className="mt-8 flex flex-col gap-6 border-t border-ivory/10 pt-8 text-xs text-ivory/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-8 flex flex-col gap-6 border-t border-ivory/10 pt-8 text-xs text-ivory/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {YEAR} {brand.name}. Demo website: brand, prices and details are fictional.
           </p>

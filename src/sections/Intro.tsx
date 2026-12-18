@@ -1,4 +1,4 @@
-import { intro } from '../content/site'
+import { intro, introStats } from '../content/site'
 import { Picture } from '../components/ui/Picture'
 import { Reveal } from '../components/ui/Reveal'
 
@@ -14,11 +14,11 @@ export function Intro() {
               <Picture image={intro.image} sizes="(min-width: 1024px) 38vw, 92vw" />
             </div>
             <div className="absolute -right-3 -bottom-10 bg-espresso px-7 py-6 text-ivory sm:-right-6 lg:-right-14">
-              <p className="font-serif text-5xl leading-none font-light">
-                {intro.stats[0].value}
-                <span className="ml-1 text-2xl text-champagne-light italic">{intro.stats[0].suffix}</span>
+              <p className="font-serif text-5xl leading-none font-light lining-nums">
+                {introStats[0].value}
+                <span className="ml-1 text-2xl text-champagne-light italic">{introStats[0].suffix}</span>
               </p>
-              <p className="mt-2 text-[0.62rem] tracking-[0.28em] text-ivory/60 uppercase">{intro.stats[0].label}</p>
+              <p className="mt-2 text-[0.68rem] tracking-[0.28em] text-ivory/70 uppercase">{introStats[0].label}</p>
             </div>
           </Reveal>
 
@@ -44,11 +44,11 @@ export function Intro() {
             </Reveal>
 
             <Reveal delay={260} className="mt-14 grid grid-cols-2 gap-8 border-t border-linen/70 pt-8">
-              {intro.stats.slice(1).map((s) => (
+              {introStats.slice(1).map((s) => (
                 <div key={s.label}>
-                  <p className="font-serif text-4xl font-light text-espresso">
+                  <p className="font-serif text-4xl font-light text-espresso lining-nums">
                     {s.value}
-                    <span className="text-champagne">{s.suffix}</span>
+                    <span className="text-champagne-deep">{s.suffix}</span>
                   </p>
                   <p className="mt-1 text-[0.65rem] tracking-[0.24em] text-taupe uppercase">{s.label}</p>
                 </div>
@@ -62,7 +62,7 @@ export function Intro() {
           {intro.pillars.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 120} className="group border-t border-linen pt-8">
               <div className="flex items-baseline gap-5">
-                <span className="font-serif text-xl text-champagne italic">0{i + 1}</span>
+                <span className="font-serif text-xl text-champagne-deep italic">0{i + 1}</span>
                 <h3 className="text-[1.75rem] leading-tight font-normal">{p.title}</h3>
               </div>
               <p className="mt-4 max-w-sm pl-10 text-[0.95rem] leading-relaxed text-taupe">{p.text}</p>

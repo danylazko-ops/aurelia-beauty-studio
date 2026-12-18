@@ -45,10 +45,17 @@ src/
 
 1. **Content**: edit `src/content/site.ts`. Every visible string, price, opening hour and contact detail lives there.
    Opening hours in `contact.bookingHours` drive the booking form's available time slots.
+   Derived figures stay consistent automatically: each category's "From" price is the lowest non-add-on price,
+   the team count follows `experts`, the treatment count follows the menu, and years open follow `brand.established`.
+   Mark extras with `addOn: true`: they are listed with an "Add-on" label and are not bookable on their own.
+   Offer codes typed into the booking form are checked against `offers`. Remove `contact.demoNote` once the
+   details are real.
 2. **Photography**: replace files in `public/images/` (keep the `-800.webp` / `-1600.webp` naming) and update alt text
    in `src/content/images.ts`. To use other stock photos, edit `scripts/image-sources.json` and run
    `bash scripts/fetch-images.sh` (needs ImageMagick).
-3. **Design tokens**: colours and fonts are defined once in `@theme` in `src/index.css`.
+3. **Design tokens**: colours and fonts are defined once in `@theme` in `src/index.css`. Text colours meet WCAG AA:
+   use `rose` and `champagne` for large display text, lines and dark backgrounds, and `rose-deep` /
+   `champagne-deep` for small text on light backgrounds.
 4. **SEO**: replace `aurelia-studio.example` in `index.html` (canonical, Open Graph, JSON-LD) with the real domain,
    update the structured data, and regenerate `public/og-image.jpg`.
 5. **Booking**: connect `onSubmit` in `src/sections/Booking.tsx` to a real booking system or form endpoint
