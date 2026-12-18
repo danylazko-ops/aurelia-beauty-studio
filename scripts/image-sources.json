@@ -1,0 +1,30 @@
+{
+  "_note": "Source photography for the Aurelia demo. All photos come from the Unsplash CDN (images.unsplash.com) under the Unsplash License. Replace them with the client's own photography before launch. Format: output file stem -> [Unsplash photo id, aspect ratio W:H, imgix crop focus].",
+  "images": {
+    "hero-main": ["1531746020798-e6953c6e8e04", "4:5", "faces,center"],
+    "hero-detail": ["1607602132700-068258431c6c", "4:5", "center"],
+    "intro-studio": ["1626383137804-ff908d2753a2", "4:5", "center"],
+    "service-hair": ["1562322140-8baeececf3df", "4:5", "faces,center"],
+    "service-facial": ["1616394584738-fc6e612e71b9", "4:5", "faces,center"],
+    "service-nails": ["1610992015732-2449b76344bc", "4:5", "center"],
+    "service-brows": ["1519415387722-a1c3bbef716c", "4:5", "faces,center"],
+    "service-makeup": ["1487412947147-5cebf100ffc2", "4:5", "faces,center"],
+    "signature-facial": ["1570172619644-dfd03ed5d881", "4:5", "faces,center"],
+    "signature-hair": ["1522337360788-8b13dee7a37e", "4:5", "center"],
+    "signature-bridal": ["1582095133179-bfd08e2fc6b3", "4:5", "center"],
+    "expert-isabelle": ["1592621385612-4d7129426394", "3:4", "faces,center"],
+    "expert-sofia": ["1567532939604-b6b5b0db2604", "3:4", "faces,center"],
+    "expert-amara": ["1519699047748-de8e457a634e", "3:4", "faces,center"],
+    "gallery-1": ["1560066984-138dadb4c035", "4:5", "center"],
+    "gallery-2": ["1580618672591-eb180b1a973f", "4:5", "center"],
+    "gallery-3": ["1583241800698-e8ab01830a07", "4:5", "center"],
+    "gallery-4": ["1607779097040-26e80aa78e66", "1:1", "center"],
+    "gallery-5": ["1516975080664-ed2fc6a32937", "4:5", "center"],
+    "gallery-6": ["1596462502278-27bfdc403348", "1:1", "center"],
+    "gallery-7": ["1600334089648-b0d9d3028eb2", "4:3", "center"],
+    "testimonial": ["1614283233556-f35b0c801ef1", "3:4", "faces,center"],
+    "offer": ["1617897903246-719242758050", "4:5", "center"],
+    "booking": ["1600428877878-1a0fd85beda8", "3:4", "center"],
+    "contact": ["1633681926022-84c23e8cb2d6", "4:3", "center"]
+  }
+}
