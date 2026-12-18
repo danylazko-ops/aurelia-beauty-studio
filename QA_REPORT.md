@@ -42,12 +42,13 @@ fictional demo content.
 
 - **The intro claimed "6 Senior specialists" but only 3 experts are presented.** It now shows **3**, taken from the
   `experts` list.
-- **"40+ treatments" appeared in the hero and intro, but the menu has 21 bookable treatments** (18 menu treatments plus
-  3 signature rituals, excluding add-ons). Both places now show **21**, counted automatically.
+- **"40+ treatments" appeared in the hero and intro, but the menu lists 20 treatments** across five categories, plus 3
+  signature experiences. Both places now show **20+ Tailored treatments**; the 20 is counted from the menu
+  automatically.
 - **Years open** ("12 yrs") is now calculated from `brand.established` (2014), so it stays correct next year.
 - **Manicure & Pedicure had no specialist among the three experts.** Sofia's role is now "Lead Aesthetician & Nail
   Specialist", so every category has a named specialist.
-- The statistics now use lining numerals, so "3" and "21" sit on the same baseline.
+- The statistics now use lining numerals, so "3" and "20+" sit on the same baseline.
 
 ## 3. Images
 

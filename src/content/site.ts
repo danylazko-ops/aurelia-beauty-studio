@@ -454,14 +454,14 @@ export const offerImage = images.offer
 
 /* ───────────── Studio facts ─────────────
    Derived from the data above so the headline numbers always match what the site shows:
-   the team count follows `experts`, the treatment count follows the menu. */
+   the team count follows `experts`, the treatment count follows the menu. Shown as "20+":
+   the number of treatments listed in the service menu, plus the signature experiences on top. */
 const yearsOpen = new Date().getFullYear() - Number(brand.established)
-const treatmentCount =
-  signatureTreatments.length + services.reduce((n, s) => n + s.items.filter((item) => !item.addOn).length, 0)
+const menuTreatmentCount = services.reduce((n, s) => n + s.items.length, 0)
 
 export const heroMeta = [
   { value: `Est. ${brand.established}`, label: 'Independent studio' },
-  { value: String(treatmentCount), label: 'Tailored treatments' },
+  { value: `${menuTreatmentCount}+`, label: 'Tailored treatments' },
 ]
 
 export const introStats = [
@@ -471,5 +471,5 @@ export const introStats = [
     suffix: '',
     label: experts.length === 1 ? 'Senior specialist' : 'Senior specialists',
   },
-  { value: String(treatmentCount), suffix: '', label: 'Signature & menu treatments' },
+  { value: String(menuTreatmentCount), suffix: '+', label: 'Tailored treatments' },
 ]
